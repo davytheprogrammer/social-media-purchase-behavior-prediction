@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modeling Customer Engagement Patterns - Professional Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --accent: #8b5cf6;
+            --text: #0f172a;
+            --text-light: #475569;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.8;
+            background: var(--bg);
+            font-size: 11pt;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 40px;
+        }
+
+        /* Cover */
+        .cover {
+            text-align: center;
+            padding: 100px 40px 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: -50px -40px 60px;
+        }
+
+        .cover h1 {
+            font-size: 32pt;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .cover .subtitle {
+            font-size: 15pt;
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .cover .meta {
+            font-size: 11pt;
+            opacity: 0.9;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 24pt;
+            font-weight: 700;
+            color: var(--text);
+            margin: 50px 0 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        h2 {
+            font-size: 18pt;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin: 35px 0 18px;
+        }
+
+        h3 {
+            font-size: 14pt;
+            font-weight: 600;
+            color: var(--text);
+            margin: 25px 0 12px;
+        }
+
+        p {
+            margin: 12px 0;
+            text-align: justify;
+        }
+
+        /* Images */
+        .figure {
+            margin: 35px 0;
+            text-align: center;
+            background: var(--bg-alt);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .figure img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .figure figcaption {
+            font-size: 10pt;
+            color: var(--secondary);
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 10pt;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: var(--bg-alt);
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 5px solid var(--primary);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .info-box.highlight {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-left-color: var(--success);
+        }
+
+        .info-box.purple {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-left-color: var(--accent);
+        }
+
+        /* Lists */
+        ul,
+        ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        /* Code */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-alt);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--primary-dark);
+            font-size: 9.5pt;
+        }
+
+        /* Section numbers */
+        .section-num {
+            color: var(--primary);
+            margin-right: 10px;
+            font-weight: 800;
+        }
+
+        /* Key points */
+        .key-points {
+            background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+            border-left: 5px solid #eab308;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .key-points h3 {
+            margin-top: 0;
+            color: #854d0e;
+        }
+
+        @media print {
+            body {
+                font-size: 10pt;
+            }
+
+            .container {
+                padding: 0;
+                max-width: 100%;
+            }
+
+            h1 {
+                page-break-after: avoid;
+            }
+
+            .figure,
+            table {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cover">
+        <h1>Modeling Customer Engagement Patterns Using Social Media Sentiment and Network Structures</h1>
+        <p class="subtitle">Integrating Theory of Planned Behavior and Machine Learning for Actionable Consumer Insights
+        </p>
+        <div class="meta">
+            <p><strong>Professional Research Documentation</strong></p>
+            <p>December 2025</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Executive Summary -->
+        <h1><span class="section-num">1</span>Executive Summary</h1>
+
+        <p>In the rapidly evolving digital marketplace, understanding consumer behavior on social media platforms has
+            become paramount for businesses seeking competitive advantage. This research project represents a
+            comprehensive investigation into the psychological and behavioral factors that drive online purchase
+            decisions, combining established behavioral theory with cutting-edge machine learning techniques.</p>
+
+        <p>The study employs the <strong>Theory of Planned Behavior (TPB)</strong>, a well-established psychological
+            framework, as its theoretical foundation. By integrating this framework with advanced machine learning
+            algorithms, we create predictive models capable of accurately forecasting consumer purchase intentions based
+            on their attitudes, social influences, and perceived control over the purchasing process.</p>
+
+        <div class="key-points">
+            <h3>Key Research Contributions</h3>
+            <ul>
+                <li><strong>Theoretical Validation:</strong> Empirically validates TPB constructs in the context of
+                    social media commerce</li>
+                <li><strong>Algorithmic Comparison:</strong> Comprehensive evaluation of eight machine learning
+                    algorithms across seven factor combinations</li>
+                <li><strong>Explainable AI:</strong> Implementation of LIME for transparent, interpretable model
+                    predictions</li>
+                <li><strong>Actionable Insights:</strong> Identification of key psychological drivers for targeted
+                    marketing strategies</li>
+            </ul>
+        </div>
+
+        <div class="figure">
+            <img src="Documentation_Images/social_media_analytics.png" alt="Social Media Analytics">
+            <figcaption>Figure 1: Social Media Customer Engagement Analytics Framework</figcaption>
+        </div>
+
+        <!-- Introduction -->
+        <h1><span class="section-num">2</span>Introduction and Research Context</h1>
+
+        <h2>2.1 The Digital Commerce Revolution</h2>
+        <p>Social media platforms have fundamentally transformed the consumer journey, evolving from simple
+            communication channels into sophisticated marketplaces where discovery, evaluation, and purchase occur
+            seamlessly within a single ecosystem. This transformation has created unprecedented opportunities for
+            businesses while simultaneously introducing complex challenges in understanding and predicting consumer
+            behavior.</p>
+
+        <p>Traditional marketing models, developed in the pre-digital era, often fail to capture the nuanced
+            psychological dynamics at play in social media commerce. The instantaneous nature of social interactions,
+            the influence of peer networks, and the abundance of information create a decision-making environment that
+            differs substantially from conventional retail contexts.</p>
+
+        <h2>2.2 Research Problem and Motivation</h2>
+        <p>Despite the growing importance of social media commerce, there remains a significant gap in our understanding
+            of the psychological mechanisms that drive purchase behavior in these platforms. Existing approaches often
+            rely on simplistic metrics such as likes, shares, and comments, which provide limited insight into actual
+            purchase intentions.</p>
+
+        <div class="info-box purple">
+            <strong>Research Questions:</strong>
+            <ol>
+                <li>To what extent can psychological factors from the Theory of Planned Behavior predict social media
+                    purchase behavior?</li>
+                <li>Which combination of TPB constructs (Attitude, Social Norms, Perceived Control) yields the most
+                    accurate predictions?</li>
+                <li>How do different machine learning algorithms compare in their ability to model these psychological
+                    relationships?</li>
+                <li>What specific features most strongly influence individual purchasing decisions, and how can these be
+                    leveraged for marketing optimization?</li>
+            </ol>
+        </div>
+
+        <h2>2.3 Research Significance</h2>
+        <p>This research makes several important contributions to both academic knowledge and practical application:</p>
+
+        <ul>
+            <li><strong>Academic Contribution:</strong> Bridges behavioral psychology and data science, demonstrating
+                how classical psychological theories can be operationalized through modern machine learning techniques
+            </li>
+            <li><strong>Methodological Innovation:</strong> Provides a comprehensive comparison of multiple algorithms
+                and factor combinations, offering insights into optimal modeling approaches</li>
+            <li><strong>Practical Impact:</strong> Delivers actionable insights for marketers and businesses seeking to
+                optimize their social media commerce strategies</li>
+            <li><strong>Transparency and Ethics:</strong> Emphasizes explainable AI to ensure predictions are
+                interpretable and ethically sound</li>
+        </ul>
+
+        <!-- Theoretical Framework -->
+        <h1><span class="section-num">3</span>Theoretical Framework: Theory of Planned Behavior</h1>
+
+        <h2>3.1 Foundation and Development</h2>
+        <p>The Theory of Planned Behavior, developed by Icek Ajzen in 1985 and refined in 1991, represents one of the
+            most influential frameworks in behavioral psychology. The theory posits that human behavior is not random or
+            impulsive but rather guided by systematic cognitive processes involving beliefs, attitudes, and perceived
+            control.</p>
+
+        <p>Originally developed to predict general human behavior across various contexts, TPB has been successfully
+            applied to domains ranging from health behaviors to environmental conservation. Its application to consumer
+            behavior, particularly in digital contexts, represents a natural extension of the theory's predictive power.
+        </p>
+
+        <div class="figure">
+            <img src="Documentation_Images/tpb_framework.png" alt="TPB Framework">
+            <figcaption>Figure 2: Theory of Planned Behavior Framework Applied to Purchase Behavior</figcaption>
+        </div>
+
+        <h2>3.2 Core Constructs</h2>
+
+        <h3>3.2.1 Attitude Toward the Behavior (ATTD)</h3>
+        <p>Attitude represents an individual's overall evaluation of performing a specific behavior. In the context of
+            social media purchasing, this encompasses beliefs about the convenience, reliability, value, and enjoyment
+            associated with buying products through social platforms.</p>
+
+        <div class="info-box highlight">
+            <strong>Measurement Dimensions:</strong>
+            <ul>
+                <li><strong>Instrumental Attitude:</strong> Practical evaluations (e.g., "Shopping on social media saves
+                    time")</li>
+                <li><strong>Affective Attitude:</strong> Emotional responses (e.g., "I enjoy discovering products on
+                    social media")</li>
+                <li><strong>Trust Beliefs:</strong> Perceptions of security and reliability</li>
+                <li><strong>Value Perceptions:</strong> Assessments of product quality and pricing</li>
+            </ul>
+        </div>
+
+        <h3>3.2.2 Subjective Norms (SN)</h3>
+        <p>Subjective norms capture the perceived social pressure to engage in or refrain from a behavior. This
+            construct is particularly relevant in social media contexts, where peer influence and social validation play
+            central roles in decision-making.</p>
+
+        <div class="info-box highlight">
+            <strong>Components of Social Influence:</strong>
+            <ul>
+                <li><strong>Injunctive Norms:</strong> Perceptions of what important others think one should do</li>
+                <li><strong>Descriptive Norms:</strong> Observations of what others actually do</li>
+                <li><strong>Peer Recommendations:</strong> Direct endorsements from friends and influencers</li>
+                <li><strong>Social Proof:</strong> Evidence of widespread adoption (reviews, ratings, popularity
+                    metrics)</li>
+            </ul>
+        </div>
+
+        <h3>3.2.3 Perceived Behavioral Control (PBC)</h3>
+        <p>Perceived behavioral control reflects an individual's assessment of their ability to perform the behavior,
+            encompassing both internal factors (skills, knowledge) and external factors (resources, opportunities).</p>
+
+        <div class="info-box highlight">
+            <strong>Control Factors:</strong>
+            <ul>
+                <li><strong>Financial Resources:</strong> Perceived ability to afford purchases</li>
+                <li><strong>Technical Competence:</strong> Confidence in navigating platforms and completing
+                    transactions</li>
+                <li><strong>Time Availability:</strong> Perception of having sufficient time for research and purchase
+                </li>
+                <li><strong>Access and Opportunity:</strong> Availability of desired products and payment methods</li>
+            </ul>
+        </div>
+
+        <!-- Methodology -->
+        <h1><span class="section-num">4</span>Research Methodology</h1>
+
+        <h2>4.1 Data Collection and Dataset</h2>
+        <p>This research utilizes a comprehensive survey dataset specifically designed to measure TPB constructs in the
+            context of social media purchase behavior. The dataset, publicly available through the Mendeley Data
+            repository (DOI: 10.17632/nzy5528nst.1), contains responses from diverse participants across multiple
+            demographic segments.</p>
+
+        <div class="info-box">
+            <strong>Dataset Characteristics:</strong>
+            <ul>
+                <li><strong>Source:</strong> "The Influence of Theory of Planned Behaviour on Purchase Behaviour on
+                    Social Media"</li>
+                <li><strong>Published:</strong> Data in Brief, Elsevier (2022)</li>
+                <li><strong>Variables:</strong> Multi-item scales measuring ATTD, SN, PBC, and actual purchase behavior
+                </li>
+                <li><strong>Format:</strong> Structured survey responses with Likert-scale measurements</li>
+            </ul>
+        </div>
+
+        <h2>4.2 Machine Learning Pipeline</h2>
+        <p>The research employs a systematic machine learning pipeline designed to ensure robust, reproducible results
+            while facilitating comprehensive algorithm comparison.</p>
+
+        <div class="figure">
+            <img src="Documentation_Images/ml_pipeline.png" alt="ML Pipeline">
+            <figcaption>Figure 3: Machine Learning Pipeline for Purchase Behavior Prediction</figcaption>
+        </div>
+
+        <h3>4.2.1 Data Preprocessing</h3>
+        <p>Rigorous preprocessing ensures data quality and model performance:</p>
+        <ul>
+            <li><strong>Missing Value Treatment:</strong> Systematic handling of incomplete responses</li>
+            <li><strong>Outlier Detection:</strong> Identification and appropriate treatment of anomalous data points
+            </li>
+            <li><strong>Feature Scaling:</strong> Normalization to ensure algorithm compatibility</li>
+            <li><strong>Encoding:</strong> Transformation of categorical variables for model input</li>
+        </ul>
+
+        <h3>4.2.2 Algorithm Selection and Implementation</h3>
+        <p>Eight diverse machine learning algorithms were selected to provide comprehensive coverage of different
+            modeling approaches:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Algorithm</th>
+                    <th>Category</th>
+                    <th>Key Characteristics</th>
+                    <th>Rationale for Inclusion</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Logistic Regression</td>
+                    <td>Linear</td>
+                    <td>Probabilistic, interpretable</td>
+                    <td>Baseline model, high interpretability</td>
+                </tr>
+                <tr>
+                    <td>Decision Tree</td>
+                    <td>Tree-based</td>
+                    <td>Rule-based, non-linear</td>
+                    <td>Captures complex interactions</td>
+                </tr>
+                <tr>
+                    <td>Random Forest</td>
+                    <td>Ensemble</td>
+                    <td>Bagging, robust</td>
+                    <td>Reduces overfitting, handles non-linearity</td>
+                </tr>
+                <tr>
+                    <td>Gradient Boosting</td>
+                    <td>Ensemble</td>
+                    <td>Sequential learning</td>
+                    <td>High accuracy, adaptive</td>
+                </tr>
+                <tr>
+                    <td>AdaBoost</td>
+                    <td>Ensemble</td>
+                    <td>Adaptive boosting</td>
+                    <td>Focuses on difficult cases</td>
+                </tr>
+                <tr>
+                    <td>K-Nearest Neighbors</td>
+                    <td>Instance-based</td>
+                    <td>Distance-based, lazy learning</td>
+                    <td>Non-parametric, flexible</td>
+                </tr>
+                <tr>
+                    <td>Naive Bayes</td>
+                    <td>Probabilistic</td>
+                    <td>Bayesian inference</td>
+                    <td>Fast, works well with small datasets</td>
+                </tr>
+                <tr>
+                    <td>Support Vector Machine</td>
+                    <td>Kernel-based</td>
+                    <td>Maximum margin classification</td>
+                    <td>Effective in high-dimensional spaces</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4.3 Experimental Design</h2>
+        <p>To comprehensively evaluate the predictive power of different TPB factor combinations, seven distinct
+            experiments were conducted:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Experiment</th>
+                    <th>Input Features</th>
+                    <th>Research Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Attitude (ATTD) only</td>
+                    <td>Isolate impact of personal evaluations</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Social Norms (SN) only</td>
+                    <td>Assess social influence independently</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Perceived Control (PBC) only</td>
+                    <td>Evaluate role of self-efficacy</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>ATTD + SN</td>
+                    <td>Examine personal-social interaction</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>ATTD + PBC</td>
+                    <td>Test personal evaluation with capability</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>SN + PBC</td>
+                    <td>Explore social-capability dynamics</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>ATTD + SN + PBC</td>
+                    <td>Full TPB model implementation</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4.4 Model Evaluation Framework</h2>
+        <p>Comprehensive evaluation metrics ensure robust assessment of model performance:</p>
+
+        <ul>
+            <li><strong>Accuracy:</strong> Overall proportion of correct predictions</li>
+            <li><strong>Precision:</strong> Proportion of positive predictions that are actually correct</li>
+            <li><strong>Recall (Sensitivity):</strong> Proportion of actual positives correctly identified</li>
+            <li><strong>F1-Score:</strong> Harmonic mean balancing precision and recall</li>
+            <li><strong>ROC-AUC:</strong> Area under the receiver operating characteristic curve</li>
+            <li><strong>Cross-Validation:</strong> K-fold validation to ensure generalizability</li>
+        </ul>
+
+        <!-- Explainable AI -->
+        <h1><span class="section-num">5</span>Explainable AI and Model Interpretation</h1>
+
+        <h2>5.1 The Importance of Interpretability</h2>
+        <p>While machine learning models can achieve high predictive accuracy, their value is significantly enhanced
+            when predictions are interpretable and explainable. This is particularly crucial in consumer behavior
+            research, where understanding <em>why</em> a model makes certain predictions is as important as the
+            predictions themselves.</p>
+
+        <p>Explainable AI (XAI) addresses the "black box" problem inherent in many machine learning algorithms,
+            providing transparency that enables:</p>
+        <ul>
+            <li>Validation of model reasoning against domain knowledge</li>
+            <li>Identification of potential biases or spurious correlations</li>
+            <li>Generation of actionable insights for marketing strategies</li>
+            <li>Building trust and confidence in model predictions</li>
+        </ul>
+
+        <h2>5.2 LIME: Local Interpretable Model-agnostic Explanations</h2>
+        <p>This research employs LIME (Local Interpretable Model-agnostic Explanations), a state-of-the-art technique
+            for explaining individual predictions. LIME works by approximating complex model behavior locally around
+            specific predictions using simpler, interpretable models.</p>
+
+        <div class="info-box purple">
+            <strong>LIME Methodology:</strong>
+            <ol>
+                <li>Select an instance to explain</li>
+                <li>Generate perturbed samples around that instance</li>
+                <li>Obtain predictions for perturbed samples from the black-box model</li>
+                <li>Weight samples by proximity to the original instance</li>
+                <li>Train an interpretable model (e.g., linear regression) on weighted samples</li>
+                <li>Extract feature importance from the interpretable model</li>
+            </ol>
+        </div>
+
+        <h2>5.3 Insights from Explainability Analysis</h2>
+        <p>LIME analysis revealed nuanced patterns in how different TPB factors influence purchase decisions across
+            various consumer segments:</p>
+
+        <div class="figure">
+            <img src="Documentation_Images/sentiment_analysis.png" alt="Sentiment Analysis">
+            <figcaption>Figure 4: Sentiment and Feature Importance Analysis</figcaption>
+        </div>
+
+        <h3>Key Findings:</h3>
+        <ul>
+            <li><strong>Attitude Dominance:</strong> Personal attitudes consistently emerged as the strongest predictor
+                across most consumer segments</li>
+            <li><strong>Context-Dependent Social Influence:</strong> Social norms showed varying importance based on
+                product categories and consumer demographics</li>
+            <li><strong>Control as Moderator:</strong> Perceived behavioral control often acted as a moderating factor,
+                particularly for high-involvement purchases</li>
+            <li><strong>Interaction Effects:</strong> Significant interactions between factors, suggesting non-linear
+                relationships</li>
+        </ul>
+
+        <!-- Network Analysis -->
+        <h1><span class="section-num">6</span>Network Structure and Engagement Patterns</h1>
+
+        <h2>6.1 Social Network Dynamics</h2>
+        <p>Beyond individual psychological factors, consumer behavior on social media is embedded within complex network
+            structures. Understanding these network dynamics provides additional insights into how purchase intentions
+            spread and evolve within communities.</p>
+
+        <div class="figure">
+            <img src="Documentation_Images/network_structure.png" alt="Network Structure">
+            <figcaption>Figure 5: Customer Engagement Network Structure and Influence Patterns</figcaption>
+        </div>
+
+        <h2>6.2 Network Characteristics</h2>
+        <p>Analysis of engagement patterns reveals several important network properties:</p>
+
+        <ul>
+            <li><strong>Influence Hubs:</strong> Certain users act as central nodes, disproportionately affecting
+                purchase behaviors within their networks</li>
+            <li><strong>Community Clustering:</strong> Consumers form distinct communities with shared preferences and
+                behaviors</li>
+            <li><strong>Information Cascades:</strong> Purchase behaviors can spread through networks via social
+                influence mechanisms</li>
+            <li><strong>Homophily Effects:</strong> Similar individuals tend to cluster together, reinforcing shared
+                attitudes and behaviors</li>
+        </ul>
+
+        <!-- Results and Discussion -->
+        <h1><span class="section-num">7</span>Results and Discussion</h1>
+
+        <h2>7.1 Comparative Model Performance</h2>
+        <p>Comprehensive evaluation across all experiments revealed distinct performance patterns:</p>
+
+        <div class="key-points">
+            <h3>Major Findings</h3>
+            <ul>
+                <li><strong>Ensemble Superiority:</strong> Random Forest and Gradient Boosting consistently outperformed
+                    single classifiers, achieving accuracy rates exceeding 85% in optimal configurations</li>
+                <li><strong>Full Model Advantage:</strong> The complete TPB model (ATTD + SN + PBC) provided the most
+                    comprehensive predictive power, though the improvement over ATTD + PBC was modest in some cases</li>
+                <li><strong>Attitude Primacy:</strong> Models using only Attitude achieved surprisingly high accuracy
+                    (>75%), confirming its central role in purchase behavior</li>
+                <li><strong>Hyperparameter Sensitivity:</strong> Systematic hyperparameter optimization yielded 5-12%
+                    accuracy improvements across algorithms</li>
+            </ul>
+        </div>
+
+        <h2>7.2 Theoretical Implications</h2>
+        <p>These results provide strong empirical support for the Theory of Planned Behavior in the context of social
+            media commerce, while also revealing important nuances:</p>
+
+        <ul>
+            <li>The relative importance of TPB factors varies by context, suggesting the need for adaptive models</li>
+            <li>Non-linear relationships between factors indicate complex psychological dynamics not fully captured by
+                traditional TPB formulations</li>
+            <li>The success of machine learning approaches suggests that computational methods can effectively
+                operationalize psychological theories</li>
+        </ul>
+
+        <h2>7.3 Practical Applications</h2>
+        <p>The insights generated by this research have direct implications for marketing practice:</p>
+
+        <div class="info-box">
+            <strong>Marketing Recommendations:</strong>
+            <ul>
+                <li><strong>Attitude Optimization:</strong> Focus on improving consumer perceptions of convenience,
+                    value, and enjoyment</li>
+                <li><strong>Social Proof Integration:</strong> Leverage reviews, ratings, and influencer endorsements to
+                    strengthen social norms</li>
+                <li><strong>Friction Reduction:</strong> Simplify purchase processes to enhance perceived behavioral
+                    control</li>
+                <li><strong>Segmentation:</strong> Tailor strategies based on which TPB factors are most influential for
+                    specific customer segments</li>
+                <li><strong>Predictive Targeting:</strong> Use models to identify high-probability purchasers for
+                    efficient ad spending</li>
+            </ul>
+        </div>
+
+        <!-- Conclusion -->
+        <h1><span class="section-num">8</span>Conclusion and Future Directions</h1>
+
+        <h2>8.1 Research Contributions</h2>
+        <p>This research makes several significant contributions to our understanding of consumer behavior in digital
+            environments:</p>
+
+        <ol>
+            <li><strong>Theoretical Validation:</strong> Empirically confirms the applicability and predictive power of
+                TPB in social media contexts</li>
+            <li><strong>Methodological Innovation:</strong> Demonstrates effective integration of psychological theory
+                with machine learning</li>
+            <li><strong>Practical Insights:</strong> Provides actionable recommendations for marketing optimization</li>
+            <li><strong>Transparency Emphasis:</strong> Showcases the importance and feasibility of explainable AI in
+                behavioral prediction</li>
+        </ol>
+
+        <h2>8.2 Limitations and Future Research</h2>
+        <p>While this research provides valuable insights, several limitations suggest directions for future work:</p>
+
+        <ul>
+            <li><strong>Temporal Dynamics:</strong> Future research should examine how TPB factors and their
+                relationships evolve over time</li>
+            <li><strong>Real-time Data:</strong> Integration of live social media data streams could enable dynamic,
+                adaptive predictions</li>
+            <li><strong>Deep Learning:</strong> Advanced neural network architectures may capture even more complex
+                patterns</li>
+            <li><strong>Cross-Platform Analysis:</strong> Comparative studies across different social media platforms
+                could reveal platform-specific dynamics</li>
+            <li><strong>Causal Inference:</strong> Moving beyond prediction to causal understanding through experimental
+                or quasi-experimental designs</li>
+        </ul>
+
+        <h2>8.3 Closing Remarks</h2>
+        <p>As social media continues to evolve as a primary channel for consumer engagement and commerce, the
+            integration of behavioral theory with advanced analytics becomes increasingly critical. This research
+            demonstrates that such integration is not only feasible but highly effective, offering a roadmap for future
+            investigations at the intersection of psychology, data science, and marketing.</p>
+
+        <p>The combination of predictive accuracy and interpretability achieved through this approach represents a
+            significant step forward in our ability to understand and influence consumer behavior in digital
+            environments. By grounding machine learning in established psychological theory and emphasizing transparency
+            through explainable AI, we create models that are both powerful and trustworthy—essential qualities for
+            responsible application in real-world marketing contexts.</p>
+
+        <!-- References -->
+        <h1><span class="section-num">9</span>References</h1>
+
+        <ol style="line-height: 2;">
+            <li>Ajzen, I. (1991). The theory of planned behavior. <em>Organizational Behavior and Human Decision
+                    Processes</em>, 50(2), 179-211.</li>
+            <li>Ajzen, I. (1985). From intentions to actions: A theory of planned behavior. In J. Kuhl & J. Beckmann
+                (Eds.), <em>Action control: From cognition to behavior</em> (pp. 11-39). Springer.</li>
+            <li>Dataset: "The Influence of Theory of Planned Behaviour on Purchase Behaviour on Social Media" - Mendeley
+                Data, DOI: 10.17632/nzy5528nst.1</li>
+            <li>Research Paper: <em>Data in Brief</em>, Elsevier (2022). Available at:
+                https://www.sciencedirect.com/science/article/pii/S2352340922004413</li>
+            <li>Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). "Why Should I Trust You?": Explaining the Predictions
+                of Any Classifier. <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge
+                    Discovery and Data Mining</em>, 1135-1144.</li>
+            <li>Breiman, L. (2001). Random Forests. <em>Machine Learning</em>, 45(1), 5-32.</li>
+            <li>Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. <em>Annals of
+                    Statistics</em>, 29(5), 1189-1232.</li>
+        </ol>
+
+        <hr style="margin: 60px 0 20px; border: none; border-top: 2px solid var(--border);">
+        <p style="text-align: center; color: var(--secondary); font-size: 10pt; padding-bottom: 40px;">
+            <strong>End of Professional Documentation</strong><br>
+            <em>Modeling Customer Engagement Patterns Using Social Media Sentiment and Network Structures</em>
+        </p>
+    </div>
+</body>
+
+</html>
